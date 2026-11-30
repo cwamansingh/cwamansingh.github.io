@@ -10,18 +10,24 @@
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://cwamansingh.github.io/" />
 
+  <!-- Theme Color -->
+  <meta name="theme-color" content="#0F172A" />
+
   <!-- Social Share Preview (Open Graph) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Commerce With Aman Singh" />
   <meta property="og:title" content="Commerce With Aman Singh (CAS)" />
   <meta property="og:description" content="Master Accounting, GST, Income Tax, Law, Audit, TallyPrime & Excel with Conceptual Logic." />
   <meta property="og:url" content="https://cwamansingh.github.io/" />
-  <meta property="og:image" content="https://cwamansingh.github.io/cas%20logo%20web.png" />
+  <meta property="og:image" content="https://cwamansingh.github.io/cas%20logo%20web.png?v=2" />
+  <meta property="og:image:alt" content="Commerce With Aman Singh (CAS) Official Logo" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://cwamansingh.github.io/cas%20logo%20web.png?v=2" />
 
-  <!-- Clean Favicon -->
-  <link rel="icon" type="image/png" href="https://cwamansingh.github.io/cas%20logo%20web.png" />
-  <link rel="apple-touch-icon" href="https://cwamansingh.github.io/cas%20logo%20web.png" />
+  <!-- Clean Favicon (Cache-Busted for Google Search Console & Browsers) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="https://cwamansingh.github.io/cas%20logo%20web.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="https://cwamansingh.github.io/cas%20logo%20web.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://cwamansingh.github.io/cas%20logo%20web.png?v=2" />
 
   <!-- Structured Data (Google ko site aur logo samjhane ke liye) -->
   <script type="application/ld+json">
@@ -31,8 +37,23 @@
     "name": "Commerce With Aman Singh",
     "alternateName": "CAS",
     "url": "https://cwamansingh.github.io/",
-    "logo": "https://cwamansingh.github.io/cas%20logo%20web.png",
-    "image": "https://cwamansingh.github.io/cas%20logo%20web.png"
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://cwamansingh.github.io/cas%20logo%20web.png?v=2",
+      "contentUrl": "https://cwamansingh.github.io/cas%20logo%20web.png?v=2"
+    },
+    "image": "https://cwamansingh.github.io/cas%20logo%20web.png?v=2",
+    "founder": {
+      "@type": "Person",
+      "name": "Aman Singh"
+    },
+    "sameAs": [
+      "https://youtube.com/@commercewithamansingh",
+      "https://www.instagram.com/commercewithamansingh",
+      "https://www.facebook.com/profile.php?id=61570871154449",
+      "https://www.linkedin.com/in/aman-singh-16466532b/",
+      "https://t.me/commercewithamansingh"
+    ]
   }
   </script>
 
@@ -622,24 +643,27 @@
         <p class="text-slate-600 text-sm mt-1">Subject, Course, Exams, or Career Guidance—Feel Free to Ask Anything Directly.</p>
       </div>
 
-      <form onsubmit="submitDoubt(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="text" required placeholder="Your Full Name" class="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+      <form id="doubtForm" onsubmit="submitDoubt(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Anti-Spam Honeypot (Invisible to real students) -->
+        <input type="text" id="doubtHoneypot" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
-        <select class="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white">
+        <input type="text" id="doubtName" name="name" required placeholder="Your Full Name" class="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+
+        <select id="doubtLevel" name="course_level" class="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white">
           <option>Class 11</option>
           <option>Class 12</option>
           <option>B.Com</option>
           <option>CA Foundation</option>
           <option>CA Intermediate</option>
-          <option>Class Final</option>
+          <option>CA Final</option>
           <option>Working Professional</option>
         </select>
 
-        <input type="email" required placeholder="Your Email Address" class="sm:col-span-2 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+        <input type="email" id="doubtEmail" name="email" required placeholder="Your Email Address" class="sm:col-span-2 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
 
-        <textarea rows="3" required placeholder="Write your question or doubt here..." class="sm:col-span-2 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+        <textarea id="doubtMessage" name="message" rows="3" required placeholder="Write your question or doubt here..." class="sm:col-span-2 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
 
-        <button type="submit" class="sm:col-span-2 bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+        <button type="submit" id="doubtSubmitBtn" class="sm:col-span-2 bg-navy-900 hover:bg-navy-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2">
           <i data-lucide="send" class="w-4 h-4 text-amber-400"></i> Send Message to Aman Sir
         </button>
       </form>
@@ -752,8 +776,9 @@
         </div>
       </div>
 
-      <div class="px-6 py-3 bg-navy-950 text-xs text-slate-400 flex flex-wrap justify-between gap-2">
+      <div class="px-6 py-3 bg-navy-950 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
         <span>Educator: <strong class="text-amber-400">Aman Singh</strong></span>
+        <a id="videoFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-amber-400 hover:text-amber-300 underline font-semibold">Open directly on YouTube ↗</a>
         <span>Piracy Warning: Screen recording or unauthorized distribution is strictly prohibited.</span>
       </div>
     </div>
@@ -1256,7 +1281,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
                   <span class="text-lg font-extrabold text-emerald-600">FREE</span>
                   <span class="block text-[10px] text-slate-400">Instant Access</span>
                 </div>
-<button onclick="window.open('${course.videoUrl}', '_blank')" class="bg-navy-900 hover:bg-orange-500 text-white font-bold text-xs px-5 py-3 rounded-xl transition flex items-center gap-1.5">
+<button onclick="window.open('${course.videoUrl}', '_blank', 'noopener,noreferrer')" class="bg-navy-900 hover:bg-orange-500 text-white font-bold text-xs px-5 py-3 rounded-xl transition flex items-center gap-1.5">
       <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch Now
     </button>` : `
                 <div>
@@ -1279,10 +1304,42 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       lucide.createIcons();
     }
 
+    // YOUTUBE EMBED CONVERTER (Prevents iframe 'refused to connect' errors)
+    function getSafeEmbedUrl(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl);
+        const host = parsed.hostname.replace(/^www\./, '');
+        if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be') {
+          const listId = parsed.searchParams.get('list');
+          const videoId = host === 'youtu.be'
+            ? parsed.pathname.slice(1).split('/')[0]
+            : (parsed.searchParams.get('v') || (parsed.pathname.startsWith('/shorts/') ? parsed.pathname.split('/')[2] : ''));
+          if (videoId && listId) {
+            return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?list=${encodeURIComponent(listId)}&rel=0`;
+          }
+          if (listId) {
+            return `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(listId)}&rel=0`;
+          }
+          if (videoId) {
+            return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0`;
+          }
+        }
+      } catch (err) {
+        // Fallback to original URL if non-standard
+      }
+      return rawUrl;
+    }
+
     // SECURE VIDEO PLAYER LOGIC
     function openVideoModal(title, url) {
       document.getElementById('videoModalTitle').textContent = title;
-      document.getElementById('videoIframe').src = url;
+      document.getElementById('videoIframe').src = getSafeEmbedUrl(url);
+
+      const fallbackLink = document.getElementById('videoFallbackLink');
+      if (fallbackLink) {
+        fallbackLink.href = url;
+        fallbackLink.classList.remove('hidden');
+      }
 
       const watermarkText = studentUser
         ? `${studentUser.email} • ID:${Math.floor(100000 + Math.random() * 900000)}`
@@ -1404,7 +1461,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
         <div class="flex items-center justify-between p-2.5 rounded-xl bg-navy-950 border border-slate-800">
           <span class="text-xs font-medium text-slate-200 truncate pr-2">${c.title}</span>
 
-          <button onclick="openVideoModal('${c.title.replace(/'/g, "\\'")}', '${c.videoUrl}')" class="text-[11px] font-bold text-amber-400 hover:underline shrink-0">Play</button>
+          <button onclick="window.open('${c.videoUrl}', '_blank', 'noopener,noreferrer')" class="text-[11px] font-bold text-amber-400 hover:underline shrink-0">Play ↗</button>
         </div>
       `).join('');
 
@@ -1519,14 +1576,123 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       showToast('Course store status updated!');
     }
 
-    // SUBMIT DOUBT
-    function submitDoubt(e) {
+    // DOUBT FORM DELIVERY CONFIG
+    // Optional: Agar Web3Forms use karna ho toh apni free access key yahan paste karein.
+    // Khali chhodne par FormSubmit AJAX se seedha amansingh70231@gmail.com par email jayega.
+    const DOUBT_FORM_CONFIG = {
+      web3FormsAccessKey: '',
+      receiverEmail: 'amansingh70231@gmail.com',
+      whatsappNumber: '916289227186'
+    };
+
+    // SUBMIT DOUBT (Real Email Delivery + Anti-Spam + Loading State + Offline Fallback)
+    async function submitDoubt(e) {
       e.preventDefault();
+      const form = e.target;
+      const honeypot = document.getElementById('doubtHoneypot');
+      if (honeypot && honeypot.value.trim() !== '') {
+        form.reset();
+        return;
+      }
 
-      e.target.reset();
+      const name = (document.getElementById('doubtName')?.value || '').trim();
+      const level = (document.getElementById('doubtLevel')?.value || '').trim();
+      const email = (document.getElementById('doubtEmail')?.value || '').trim();
+      const message = (document.getElementById('doubtMessage')?.value || '').trim();
+      const submitBtn = document.getElementById('doubtSubmitBtn');
 
-      showToast('Your query has been sent to Aman Singh!');
+      if (!name || !email || !message) {
+        showToast('Please fill in all required fields.');
+        return;
+      }
+
+      const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></span> Sending to Aman Sir...';
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        let sent = false;
+
+        if (DOUBT_FORM_CONFIG.web3FormsAccessKey) {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              access_key: DOUBT_FORM_CONFIG.web3FormsAccessKey,
+              subject: `[CAS Website Doubt] ${level} - ${name}`,
+              from_name: 'Commerce With Aman Singh Portal',
+              name,
+              email,
+              course_level: level,
+              message
+            })
+          });
+          const data = await res.json();
+          sent = Boolean(res.ok && data.success);
+        } else {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DOUBT_FORM_CONFIG.receiverEmail)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              name,
+              email,
+              course_level: level,
+              message,
+              _subject: `[CAS Website Doubt] ${level} - ${name}`,
+              _replyto: email,
+              _template: 'table',
+              _captcha: 'false'
+            })
+          });
+          const data = await res.json();
+          sent = Boolean(res.ok && (data.success === 'true' || data.success === true));
+        }
+
+        clearTimeout(timeoutId);
+
+        if (!sent) {
+          throw new Error('Delivery gateway returned an unsuccessful response.');
+        }
+
+        const sentHistory = JSON.parse(localStorage.getItem('cwas_sent_doubts') || '[]');
+        sentHistory.unshift({ name, level, email, message, sentAt: new Date().toISOString() });
+        localStorage.setItem('cwas_sent_doubts', JSON.stringify(sentHistory.slice(0, 10)));
+
+        form.reset();
+        showToast('Doubt sent successfully! Aman Sir will reply on your email.');
+      } catch (err) {
+        clearTimeout(timeoutId);
+        const subject = encodeURIComponent(`[CAS Doubt] ${level} - ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nCourse Level: ${level}\nEmail: ${email}\n\nDoubt:\n${message}`);
+        showToast('Direct send busy — opening email app as backup...');
+        setTimeout(() => {
+          window.location.href = `mailto:${DOUBT_FORM_CONFIG.receiverEmail}?subject=${subject}&body=${body}`;
+        }, 800);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+          lucide.createIcons();
+        }
+      }
     }
+
+    // KEYBOARD ESCAPE SUPPORT FOR ALL MODALS
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!document.getElementById('videoModal').classList.contains('hidden')) closeVideoModal();
+      if (!document.getElementById('authModal').classList.contains('hidden')) closeAuthModal();
+      if (!document.getElementById('checkoutModal').classList.contains('hidden')) closeCheckoutModal();
+      const adminModal = document.getElementById('adminModal');
+      if (adminModal && !adminModal.classList.contains('hidden')) adminModal.classList.add('hidden');
+    });
 
     // INITIALIZE APP ON LOAD
     document.addEventListener('DOMContentLoaded', () => {
