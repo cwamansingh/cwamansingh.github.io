@@ -232,6 +232,151 @@
     }
     .cg-badge-toast.show { transform: translateX(-50%) translateY(0); }
 
+    /* Active nav highlight */
+    .nav-active {
+      color: #FBBF24 !important;
+      font-weight: 700;
+    }
+
+    /* ===== FLOATING "AMAN SINGH • ASK ME" ROBOT WIDGET (BLUE <-> REDDISH AUTO-GLOW) ===== */
+    @keyframes robotDualGlow {
+      0%, 100% {
+        box-shadow:
+          0 0 0 3px rgba(56, 189, 248, 0.45),
+          0 0 22px 4px rgba(14, 165, 233, 0.72),
+          0 10px 28px rgba(37, 99, 235, 0.52);
+      }
+      50% {
+        box-shadow:
+          0 0 0 3px rgba(248, 113, 113, 0.48),
+          0 0 26px 6px rgba(239, 68, 68, 0.74),
+          0 10px 30px rgba(249, 115, 22, 0.58);
+      }
+    }
+    @keyframes robotAuraShift {
+      0%, 100% {
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.55) 0%, rgba(37, 99, 235, 0.25) 55%, transparent 75%);
+      }
+      50% {
+        background: radial-gradient(circle, rgba(239, 68, 68, 0.58) 0%, rgba(249, 115, 22, 0.28) 55%, transparent 75%);
+      }
+    }
+    @keyframes robotFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes robotBlink {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.12); }
+    }
+    @keyframes orbitPulse {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+
+    .cas-robot-wrap {
+      position: fixed;
+      bottom: 76px;
+      right: 14px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 1024px) {
+      .cas-robot-wrap {
+        bottom: 22px;
+        right: 22px;
+      }
+    }
+    .cas-robot-aura {
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(8px);
+      animation: robotAuraShift 3.2s ease-in-out infinite;
+    }
+    .cas-robot-fab {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 9999px;
+      display: block;
+      background: #f8fafc;
+      animation: robotDualGlow 3.2s ease-in-out infinite;
+      transition: transform 0.22s ease;
+      text-decoration: none;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+    }
+    @media (min-width: 640px) {
+      .cas-robot-fab {
+        width: 106px;
+        height: 106px;
+      }
+    }
+    .cas-robot-fab:hover {
+      transform: scale(1.06) translateY(-2px);
+    }
+    .cas-robot-head {
+      animation: robotFloat 2.8s ease-in-out infinite;
+      transform-origin: 100px 102px;
+    }
+    .cas-robot-eye {
+      animation: robotBlink 4.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .cas-orbit-ring {
+      animation: orbitPulse 2.6s ease-in-out infinite;
+    }
+    .cas-robot-min-btn {
+      position: absolute;
+      top: 14px;
+      left: -8px;
+      z-index: 5;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .cas-robot-min-btn:hover {
+      background: #1e3a8a;
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+    .cas-robot-mini-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 9999px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      animation: robotDualGlow 3.2s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .cas-robot-mini-pill:hover {
+      transform: scale(1.05);
+    }
+
   </style>
 </head>
 
@@ -248,36 +393,36 @@
 
   <!-- NAVBAR -->
   <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <img src="cas logo web.png" alt="Commerce With Aman Singh Logo" class="w-11 h-11 rounded-xl object-cover border border-amber-400/50 shadow-lg group-hover:scale-105 transition">
-        <div>
-          <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 xl:px-8 py-3 flex items-center justify-between gap-3 xl:gap-6">
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <img src="cas logo web.png" alt="Commerce With Aman Singh Logo" class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl object-cover border border-amber-400/50 shadow-lg group-hover:scale-105 transition shrink-0">
+        <div class="whitespace-nowrap">
+          <h1 class="font-extrabold text-sm sm:text-base xl:text-lg tracking-tight leading-none text-white">
             COMMERCE WITH <span class="text-amber-400">AMAN SINGH</span>
           </h1>
-          <p class="text-[10px] sm:text-[11px] tracking-[0.2em] text-orange-400 font-semibold uppercase mt-1">
+          <p class="text-[9px] sm:text-[10px] tracking-[0.18em] text-orange-400 font-semibold uppercase mt-1">
             Your Success Starts Here
           </p>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#home" class="hover:text-amber-400 transition">Home</a>
-        <a href="#pdf-library" class="hover:text-amber-400 transition flex items-center gap-1.5">
-          Free PDFs <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] px-1.5 py-0.5 rounded-full font-bold">LIVE</span>
+      <nav class="hidden lg:flex items-center justify-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-slate-300 min-w-0">
+        <a href="#home" data-nav="home" class="whitespace-nowrap hover:text-amber-400 transition">Home</a>
+        <a href="#pdf-library" data-nav="pdf-library" class="whitespace-nowrap hover:text-amber-400 transition inline-flex items-center gap-1">
+          PDFs <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[9px] px-1.5 py-0.5 rounded-full font-bold leading-none">LIVE</span>
         </a>
-        <a href="#courses" class="hover:text-amber-400 transition">Video Batches</a>
-
-
-<a href="#accounts-games" class="hover:text-amber-400 transition flex items-center gap-1.5">
-          Games <span class="bg-orange-500/20 text-orange-400 border border-orange-500/30 text-[10px] px-1.5 py-0.5 rounded-full font-bold">Fun</span>
+        <a href="#courses" data-nav="courses" class="whitespace-nowrap hover:text-amber-400 transition">Videos</a>
+        <a href="#accounts-games" data-nav="accounts-games" class="whitespace-nowrap hover:text-amber-400 transition inline-flex items-center gap-1">
+          Games <span class="bg-orange-500/20 text-orange-400 border border-orange-500/30 text-[9px] px-1.5 py-0.5 rounded-full font-bold leading-none">Fun</span>
         </a>
-
-        <a href="#educator" class="hover:text-amber-400 transition">About Aman Sir</a>
-        <a href="#doubt-section" class="hover:text-amber-400 transition">Ask Doubt</a>
+        <a href="https://cwamansingh.github.io/amanai/" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap hover:text-sky-300 text-sky-400 font-semibold transition inline-flex items-center gap-1">
+          Ask AS AI <span class="bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[9px] px-1.5 py-0.5 rounded-full font-bold leading-none">AI</span>
+        </a>
+        <a href="#educator" data-nav="educator" class="whitespace-nowrap hover:text-amber-400 transition">About Aman Sir</a>
+        <a href="#doubt-section" data-nav="doubt-section" class="whitespace-nowrap hover:text-amber-400 transition">Doubts</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2 shrink-0">
         
 <!--
     <button onclick="toggleAdminModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 transition">
@@ -285,9 +430,9 @@
         </button>
 -->
 
-        <div id="authArea">
-          <button onclick="openAuthModal()" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-navy-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition">
-            <i data-lucide="user-circle" class="w-4 h-4"></i> Student Login
+        <div id="authArea" class="shrink-0">
+          <button onclick="openAuthModal()" class="whitespace-nowrap inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-navy-950 font-bold text-xs xl:text-sm px-3.5 xl:px-4 py-2 xl:py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition">
+            <i data-lucide="user-circle" class="w-4 h-4 shrink-0"></i> Student Login
           </button>
         </div>
       </div>
@@ -461,9 +606,15 @@
         </p>
       </div>
 
-      <div class="relative w-full md:w-72">
-        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
-        <input type="text" id="pdfSearchInput" onkeyup="renderPdfs()" placeholder="Search topic,GST, Income Tax..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+      <div class="w-full md:w-80 space-y-1.5">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+          <input type="text" id="pdfSearchInput" oninput="debouncedRenderPdfs()" placeholder="Search topic, GST, Income Tax..." class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          <button type="button" id="clearPdfSearchBtn" onclick="clearPdfSearch()" class="hidden absolute right-2.5 top-2.5 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" title="Clear search" aria-label="Clear search">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <p id="pdfResultSummary" class="text-[11px] font-medium text-slate-500 text-right"></p>
       </div>
     </div>
 
@@ -573,7 +724,7 @@
         <div class="lg:col-span-5 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 sm:p-10 flex flex-col justify-start border-b lg:border-b-0 lg:border-r border-slate-800">
           <div>
             <div class="flex items-center justify-center gap-4 mb-6">
-            <img src="aman cas web.jpeg" alt="Aman Singh" class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl object-cover object-top border-2 border-amber-400 shadow-xl">
+            <img src="aman cas web.jpeg" alt="Aman Singh" loading="lazy" decoding="async" class="w-40 h-40 sm:w-48 sm:h-48 rounded-2xl object-cover object-top border-2 border-amber-400 shadow-xl">
      </div>
            <h3 class="text-2xl sm:text-3xl font-extrabold">Aman Singh</h3>
             <p class="text-amber-400 font-semibold text-sm mt-1">Accounting & Taxation Expert | Commerce Educator</p>
@@ -582,7 +733,7 @@
 
           <div class="mt-6 space-y-3 text-xs text-slate-300">
             <!-- Phone Number -->
-            <a href="tel:+91 62892 27186" class="flex items-center gap-2.5 hover:text-white transition">
+            <a href="tel:+916289227186" class="flex items-center gap-2.5 hover:text-white transition">
                 <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
                 <span>+91 62892 27186</span>
             </a>
@@ -702,13 +853,13 @@
 
 
   <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-navy-900 border-t border-slate-800 text-slate-300 flex justify-around py-2.5 text-[11px] font-semibold">
-    <a href="#home" class="flex flex-col items-center gap-1 hover:text-amber-400"><i data-lucide="home" class="w-4 h-4"></i>Home</a>
-    <a href="#pdf-library" class="flex flex-col items-center gap-1 text-emerald-400"><i data-lucide="file-text" class="w-4 h-4"></i>Free PDFs</a>
-    <a href="#courses" class="flex flex-col items-center gap-1 hover:text-amber-400"><i data-lucide="play-square" class="w-4 h-4"></i>Courses</a>
-    <a href="#accounts-games" class="flex flex-col items-center gap-1 text-orange-400"><i data-lucide="gamepad-2" class="w-4 h-4"></i>Games</a>
-    <a href="#educator" class="flex flex-col items-center gap-1 hover:text-amber-400"><i data-lucide="user" class="w-4 h-4"></i>About Aman Sir</a>
-    <a href="#doubt-section" class="flex flex-col items-center gap-1 text-amber-400"><i data-lucide="message-circle" class="w-4 h-4"></i>Ask Doubt</a>
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-navy-900/95 backdrop-blur-md border-t border-slate-800 text-slate-300 flex justify-around items-center py-2 px-1 text-[10px] sm:text-[11px] font-semibold">
+    <a href="#home" class="flex flex-col items-center gap-0.5 whitespace-nowrap hover:text-amber-400"><i data-lucide="home" class="w-4 h-4"></i>Home</a>
+    <a href="#pdf-library" class="flex flex-col items-center gap-0.5 whitespace-nowrap text-emerald-400"><i data-lucide="file-text" class="w-4 h-4"></i>PDFs</a>
+    <a href="#courses" class="flex flex-col items-center gap-0.5 whitespace-nowrap hover:text-amber-400"><i data-lucide="play-square" class="w-4 h-4"></i>Videos</a>
+    <a href="#accounts-games" class="flex flex-col items-center gap-0.5 whitespace-nowrap text-orange-400"><i data-lucide="gamepad-2" class="w-4 h-4"></i>Games</a>
+    <a href="#educator" class="flex flex-col items-center gap-0.5 whitespace-nowrap hover:text-amber-400"><i data-lucide="user" class="w-4 h-4"></i>About</a>
+    <a href="#doubt-section" class="flex flex-col items-center gap-0.5 whitespace-nowrap text-amber-400"><i data-lucide="message-circle" class="w-4 h-4"></i>Doubts</a>
    
  <!-- 
 <button onclick="toggleAdminModal()" class="flex flex-col items-center gap-1 text-amber-400"><i data-lucide="settings" class="w-4 h-4"></i>Admin</button>
@@ -784,41 +935,72 @@
     </div>
   </div>
 
-  <!-- CHECKOUT MODAL -->
-  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="bg-navy-900 text-white p-6 flex items-center justify-between">
+  <!-- CHECKOUT / REAL PRE-BOOKING LEAD MODAL -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl my-6">
+      <div class="bg-navy-900 text-white p-5 sm:p-6 flex items-center justify-between">
         <div>
-          <p class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Commerce With Aman Singh • Secure Checkout</p>
+          <p class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Commerce With Aman Singh • Batch Registration</p>
           <h3 id="checkoutCourseTitle" class="font-bold text-base mt-1">Course Name</h3>
         </div>
 
-        <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <div class="p-6 space-y-5">
-        <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200">
-          <span class="text-sm font-semibold text-slate-600">Payable Amount (Incl. GST)</span>
-          <span id="checkoutPrice" class="text-2xl font-extrabold text-navy-900">₹999</span>
+      <form id="prebookForm" onsubmit="confirmCourseAction(event)" class="p-5 sm:p-6 space-y-4">
+        <input type="text" id="prebookHoneypot" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-xs sm:text-sm font-semibold text-slate-600">Payable Today (Incl. GST)</span>
+          <span id="checkoutPrice" class="text-xl sm:text-2xl font-extrabold text-navy-900">₹0 (Pre-Book)</span>
         </div>
 
-        <div id="checkoutStatusBanner" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
-          <strong>Pre-Booking / Store Preview Mode:</strong> Paid batches are currently in final recording stage. You can pre-register your seat at ₹0 today!
+        <div id="checkoutStatusBanner" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+          <strong>Pre-Booking Open:</strong> Fill your details below to reserve your early-bird seat at ₹0 and get launch notification on WhatsApp &amp; Email!
         </div>
 
-        <div class="space-y-2.5">
-          <p class="text-xs font-bold text-slate-700 uppercase">Supported Indian Payment Methods</p>
-          <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
-            <div class="p-3 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700">UPI / QR</div>
-            <div class="p-3 rounded-xl border border-slate-200 text-slate-600">Debit/Credit</div>
-            <div class="p-3 rounded-xl border border-slate-200 text-slate-600">NetBanking</div>
+        <div id="alreadyBookedBanner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          <span>You have already pre-registered for this batch. You can update your details below if needed.</span>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="prebookName" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+            <input type="text" id="prebookName" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
+          </div>
+
+          <div>
+            <label for="prebookPhone" class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number (10 Digits) *</label>
+            <div class="flex">
+              <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 text-slate-600 text-xs font-bold">+91</span>
+              <input type="tel" id="prebookPhone" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="9876543210" class="w-full px-3.5 py-2.5 rounded-r-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label for="prebookEmail" class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+            <input type="email" id="prebookEmail" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
           </div>
         </div>
 
-        <button onclick="confirmCourseAction()" id="checkoutActionBtn" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg hover:opacity-95 transition">
-          Pre-Book Seat for Free (₹0)
+        <div class="space-y-2 pt-1">
+          <p class="text-[11px] font-bold text-slate-500 uppercase">Supported Indian Payment Modes (On Launch)</p>
+          <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+            <div class="p-2 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-700">UPI / QR</div>
+            <div class="p-2 rounded-xl border border-slate-200 text-slate-600">Debit/Credit</div>
+            <div class="p-2 rounded-xl border border-slate-200 text-slate-600">NetBanking</div>
+          </div>
+        </div>
+
+        <button type="submit" id="checkoutActionBtn" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 disabled:opacity-60 disabled:cursor-not-allowed text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+          Confirm Free Pre-Registration (₹0)
         </button>
-      </div>
+
+        <button type="button" onclick="prebookViaWhatsApp()" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> Or Reserve Seat Directly on WhatsApp
+        </button>
+      </form>
     </div>
   </div>
 
@@ -893,9 +1075,138 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 right-6 z-50 bg-navy-900 text-white border border-amber-500/40 px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5">
-    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+  <div id="toast" class="hidden fixed bottom-44 lg:bottom-36 right-4 sm:right-6 z-50 bg-navy-900 text-white border border-amber-500/40 px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 max-w-[90vw]">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
     <span id="toastMsg">Action completed!</span>
+  </div>
+
+  <!-- SCROLL TO TOP BUTTON -->
+  <button id="scrollTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden fixed bottom-20 lg:bottom-6 left-4 z-40 w-10 h-10 rounded-full bg-navy-900/90 hover:bg-orange-500 text-white hover:text-navy-950 border border-slate-700 shadow-lg flex items-center justify-center transition" title="Back to top" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+  </button>
+
+  <!-- FLOATING "AMAN SINGH • ASK ME" ROBOT AI WIDGET -->
+  <div id="casRobotWrap" class="cas-robot-wrap" aria-label="Aman Singh AI Assistant">
+    <!-- Full Circular Robot Widget -->
+    <div id="casRobotFull" class="relative">
+      <div class="cas-robot-aura"></div>
+      <button type="button" onclick="toggleRobotWidget(true)" class="cas-robot-min-btn" title="Minimize assistant" aria-label="Minimize assistant">&minus;</button>
+      <a href="https://cwamansingh.github.io/amanai/" target="_blank" rel="noopener noreferrer" class="cas-robot-fab" title="Aman Singh — Ask Me (Open AS AI)">
+        <svg viewBox="0 0 200 200" class="w-full h-full block" role="img" aria-label="Aman Singh Ask Me AI Robot">
+          <defs>
+            <linearGradient id="casArchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E3A8A" />
+              <stop offset="50%" stop-color="#172E6E" />
+              <stop offset="100%" stop-color="#0F2255" />
+            </linearGradient>
+            <radialGradient id="casTopAura" cx="50%" cy="34%" r="42%">
+              <stop offset="0%" stop-color="#FB923C" stop-opacity="0.52" />
+              <stop offset="65%" stop-color="#F97316" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="casBotAura" cx="50%" cy="74%" r="38%">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.44" />
+              <stop offset="65%" stop-color="#06B6D4" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="casHeadGrad" x1="20%" y1="10%" x2="80%" y2="95%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="55%" stop-color="#E2E8F0" />
+              <stop offset="100%" stop-color="#94A3B8" />
+            </linearGradient>
+            <linearGradient id="casVisorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1E293B" />
+              <stop offset="40%" stop-color="#070D19" />
+              <stop offset="100%" stop-color="#020617" />
+            </linearGradient>
+            <linearGradient id="casEarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDBA74" />
+              <stop offset="55%" stop-color="#C2410C" />
+              <stop offset="100%" stop-color="#7C2D12" />
+            </linearGradient>
+            <linearGradient id="casOrbitGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F97316" />
+              <stop offset="50%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#10B981" />
+            </linearGradient>
+            <filter id="casCyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <!-- Upper curved text path for "Aman Singh" -->
+            <path id="casTopArc" d="M 24,102 A 76,76 0 0,1 176,102" />
+            <!-- Lower curved text path for "Ask Me" (left to right along bottom) -->
+            <path id="casBottomArc" d="M 15,100 A 85,85 0 0,0 185,100" />
+          </defs>
+
+          <!-- Circular Light Glass Base -->
+          <circle cx="100" cy="100" r="98" fill="#F1F5F9" />
+          <circle cx="100" cy="100" r="96" fill="url(#casTopAura)" />
+          <circle cx="100" cy="100" r="96" fill="url(#casBotAura)" />
+
+          <!-- Upper Dark Blue Arch Band (Kar Saathi Style) -->
+          <path d="M 2,102 A 98,98 0 0,1 198,102 L 164,102 A 64,64 0 0,0 36,102 Z" fill="url(#casArchGrad)" />
+
+          <!-- Curved "Aman Singh" Title on Top Arch -->
+          <text fill="#FFFFFF" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="18.5" font-weight="800" letter-spacing="0.4">
+            <textPath href="#casTopArc" startOffset="50%" text-anchor="middle">Aman Singh</textPath>
+          </text>
+
+          <!-- Soft Ground Shadow Below Floating Robot -->
+          <ellipse cx="100" cy="153" rx="34" ry="7" fill="#0F172A" opacity="0.18" />
+
+          <!-- Back Half of Glowing Orbital Ring -->
+          <ellipse cx="100" cy="116" rx="58" ry="15" fill="none" stroke="url(#casOrbitGrad)" stroke-width="2.6" stroke-dasharray="95 280" stroke-dashoffset="165" opacity="0.55" class="cas-orbit-ring" />
+
+          <!-- Animated Floating Robot Head -->
+          <g class="cas-robot-head">
+            <!-- Left & Right Copper/Gold Headset Ear-Pods -->
+            <rect x="44" y="92" width="12" height="24" rx="6" fill="url(#casEarGrad)" />
+            <rect x="144" y="92" width="12" height="24" rx="6" fill="url(#casEarGrad)" />
+
+            <!-- White 3D Capsule Head -->
+            <rect x="52" y="64" width="96" height="74" rx="36" fill="url(#casHeadGrad)" stroke="#FFFFFF" stroke-width="2" />
+
+            <!-- Subtle Top Highlight on Helmet -->
+            <ellipse cx="98" cy="73" rx="28" ry="6" fill="#FFFFFF" opacity="0.72" />
+
+            <!-- Glossy Black Oval Visor Screen -->
+            <rect x="62" y="77" width="76" height="48" rx="22" fill="url(#casVisorGrad)" stroke="#334155" stroke-width="1.5" />
+
+            <!-- Glass Shine on Visor -->
+            <path d="M 76,82 Q 100,79 124,82" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+            <!-- Glowing Cyan Eyes (Animated Blink) -->
+            <ellipse cx="86" cy="98" rx="6.2" ry="7.2" fill="#38BDF8" filter="url(#casCyanGlow)" class="cas-robot-eye" />
+            <ellipse cx="114" cy="98" rx="6.2" ry="7.2" fill="#38BDF8" filter="url(#casCyanGlow)" class="cas-robot-eye" />
+            <circle cx="88" cy="95" r="2" fill="#E0F2FE" />
+            <circle cx="116" cy="95" r="2" fill="#E0F2FE" />
+
+            <!-- Smiling Cyan Mouth -->
+            <path d="M 91,111 Q 100,119 109,111" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round" fill="none" filter="url(#casCyanGlow)" />
+          </g>
+
+          <!-- Front Half of Glowing Orbital Ring -->
+          <path d="M 43,115 A 58,15 0 0,0 157,115" fill="none" stroke="url(#casOrbitGrad)" stroke-width="2.8" stroke-linecap="round" class="cas-orbit-ring" />
+          <circle cx="152" cy="119" r="3.4" fill="#38BDF8" filter="url(#casCyanGlow)" />
+          <circle cx="48" cy="118" r="2.6" fill="#F97316" />
+
+          <!-- Curved "Ask Me" Label at Bottom -->
+          <text fill="#0F2255" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="0.4">
+            <textPath href="#casBottomArc" startOffset="50%" text-anchor="middle">Ask Me</textPath>
+          </text>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Compact Minimized Pill (Visible only if user clicks '–') -->
+    <button id="casRobotMini" type="button" onclick="toggleRobotWidget(false)" class="hidden cas-robot-mini-pill" title="Expand Aman Singh AI Assistant">
+      <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+      <span>Aman Singh AI</span>
+    </button>
   </div>
 
   <!-- JAVASCRIPT APPLICATION LOGIC -->
@@ -1039,19 +1350,51 @@
       localStorage.setItem('cwas_downloads', JSON.stringify(downloadedPdfs));
     }
 
-    // TOAST NOTIFICATION
+    // SAFE HTML ESCAPE HELPER
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // TOAST NOTIFICATION (Handles rapid triggers cleanly)
+    let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toastMsg').textContent = msg;
       toast.classList.remove('hidden');
 
-      setTimeout(() => {
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 3200);
+      }, 3400);
     }
 
     let showAllPdfs = false;
     const INITIAL_PDF_LIMIT = 6;
+    let pdfSearchDebounceTimer = null;
+
+    function debouncedRenderPdfs() {
+      const input = document.getElementById('pdfSearchInput');
+      const clearBtn = document.getElementById('clearPdfSearchBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !input.value.trim());
+      }
+      clearTimeout(pdfSearchDebounceTimer);
+      pdfSearchDebounceTimer = setTimeout(renderPdfs, 140);
+    }
+
+    function clearPdfSearch() {
+      const input = document.getElementById('pdfSearchInput');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('clearPdfSearchBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderPdfs();
+      if (input) input.focus();
+    }
 
     function toggleShowAllPdfs() {
       showAllPdfs = !showAllPdfs;
@@ -1124,7 +1467,10 @@
         return matchCat && matchQuery;
       });
 
+      const summaryEl = document.getElementById('pdfResultSummary');
+
       if (filtered.length === 0) {
+        if (summaryEl) summaryEl.textContent = '0 study notes matched';
         grid.innerHTML = `
           <div class="col-span-full text-center py-10 text-slate-500 text-sm">
             No PDF notes matched your search. Try another keyword!
@@ -1137,31 +1483,40 @@
       const shouldLimit = currentPdfCategory === 'All' && query === '' && filtered.length > INITIAL_PDF_LIMIT;
       const visiblePdfs = (shouldLimit && !showAllPdfs) ? filtered.slice(0, INITIAL_PDF_LIMIT) : filtered;
 
+      if (summaryEl) {
+        summaryEl.textContent = `Showing ${visiblePdfs.length} of ${filtered.length} notes`;
+      }
+
       grid.innerHTML = visiblePdfs.map(pdf => {
         // Display a clean category label on the PDF card.
-        const displayCategory = pdf.category.replace('|', ' • ');
+        const displayCategory = escapeHtml(pdf.category.replace('|', ' • '));
 
         return `
           <div class="bg-white rounded-2xl border border-slate-200 hover:border-orange-400 p-6 shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-navy-900 text-amber-400">${displayCategory}</span>
-                <span class="text-[11px] font-semibold text-slate-500">${pdf.pages}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(pdf.pages)}</span>
               </div>
 
-              <h3 class="font-bold text-base text-navy-900 group-hover:text-orange-600 transition leading-snug">${pdf.title}</h3>
+              <h3 class="font-bold text-base text-navy-900 group-hover:text-orange-600 transition leading-snug">${escapeHtml(pdf.title)}</h3>
 
               <p class="text-xs text-slate-500 mt-2 flex items-center gap-1.5">
-                <i data-lucide="book-open" class="w-3.5 h-3.5 text-orange-500"></i> ${pdf.subject}
+                <i data-lucide="book-open" class="w-3.5 h-3.5 text-orange-500 shrink-0"></i> ${escapeHtml(pdf.subject)}
               </p>
             </div>
 
-            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold text-emerald-600">FREE (₹0)</span>
 
-              <button onclick="downloadPdf(${pdf.id})" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-orange-500 text-white hover:text-navy-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
-              </button>
+              <div class="flex items-center gap-2">
+                <button onclick="sharePdf(${pdf.id})" class="inline-flex items-center justify-center bg-emerald-50 hover:bg-emerald-500 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-500 p-2.5 rounded-xl transition" title="Share notes on WhatsApp" aria-label="Share on WhatsApp">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="downloadPdf(${pdf.id})" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-orange-500 text-white hover:text-navy-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i> Download PDF
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -1220,6 +1575,17 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       }
 
       showToast(`Downloaded: "${pdf.title}"`);
+    }
+
+    // WHATSAPP SHARE FOR PDF NOTES
+    function sharePdf(id) {
+      const pdf = pdfs.find(p => p.id === id);
+      if (!pdf) return;
+      const cleanCategory = pdf.category.replace('|', ' • ');
+      const shareText = `📚 *Free Study Notes: ${pdf.title}*\nLevel: ${cleanCategory}\nSubject: ${pdf.subject}\n\nPrepared by Aman Singh (Commerce With Aman Singh).\nDownload free PDFs & play accounting games here:\nhttps://cwamansingh.github.io/#pdf-library`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast(`Sharing "${pdf.title}" on WhatsApp!`);
     }
 
     // RENDER COURSES
@@ -1354,7 +1720,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       document.getElementById('videoModal').classList.add('hidden');
     }
 
-    // CHECKOUT MODAL LOGIC
+    // CHECKOUT / REAL PRE-BOOKING LEAD MODAL LOGIC
     function openCheckoutModal(courseId) {
       const course = courses.find(c => c.id === courseId);
       if (!course) return;
@@ -1370,25 +1736,142 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
         : `₹0 (Pre-Book)`;
 
       document.getElementById('checkoutStatusBanner').innerHTML = isLivePaid
-        ? `<strong>Instant Enrollment:</strong> Complete UPI/Card payment to unlock all recorded lectures and PDF books immediately.`
-        : `<strong>Dukan Preview Mode:</strong> This batch is currently being finalized. Reserve your seat free now and get notified on launch!`;
+        ? `<strong>Instant Enrollment Request:</strong> Submit your details below to receive the UPI/payment link &amp; immediate batch onboarding from Aman Sir.`
+        : `<strong>Pre-Booking Open:</strong> This batch is in final recording stage. Enter your details below to reserve your seat free (₹0) and get launch alerts!`;
 
       document.getElementById('checkoutActionBtn').textContent = isLivePaid
-        ? `Pay ₹${course.price} via Razorpay / UPI`
-        : `Confirm Free Pre-Registration`;
+        ? `Request Enrollment (₹${course.price})`
+        : `Confirm Free Pre-Registration (₹0)`;
+
+      // Check if student already pre-registered for this course
+      const savedLeads = JSON.parse(localStorage.getItem('cwas_prebooked_leads') || '[]');
+      const alreadyBooked = savedLeads.some(l => l.courseId === course.id);
+      const alreadyBanner = document.getElementById('alreadyBookedBanner');
+      if (alreadyBanner) alreadyBanner.classList.toggle('hidden', !alreadyBooked);
+
+      // Auto-prefill from logged-in student profile if empty
+      if (studentUser) {
+        const nameInput = document.getElementById('prebookName');
+        const emailInput = document.getElementById('prebookEmail');
+        if (nameInput && !nameInput.value) nameInput.value = studentUser.name || '';
+        if (emailInput && !emailInput.value) emailInput.value = studentUser.email || '';
+      }
 
       document.getElementById('checkoutModal').classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function closeCheckoutModal() {
       document.getElementById('checkoutModal').classList.add('hidden');
     }
 
-    function confirmCourseAction() {
+    function prebookViaWhatsApp() {
+      if (!selectedCheckoutCourse) return;
+      const name = (document.getElementById('prebookName')?.value || studentUser?.name || '').trim();
+      const email = (document.getElementById('prebookEmail')?.value || studentUser?.email || '').trim();
+      const msg = `Hello Aman Sir! I want to pre-book my seat for *${selectedCheckoutCourse.title}* (Price: ₹${selectedCheckoutCourse.price}).${name ? `\nName: ${name}` : ''}${email ? `\nEmail: ${email}` : ''}`;
+      window.open(`https://wa.me/${DOUBT_FORM_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp to reserve your seat!');
+    }
+
+    async function confirmCourseAction(e) {
+      if (e) e.preventDefault();
       if (!selectedCheckoutCourse) return;
 
-      closeCheckoutModal();
-      showToast(`Success! Seat reserved for "${selectedCheckoutCourse.title}".`);
+      const honeypot = document.getElementById('prebookHoneypot');
+      if (honeypot && honeypot.value.trim() !== '') {
+        closeCheckoutModal();
+        return;
+      }
+
+      const name = (document.getElementById('prebookName')?.value || '').trim();
+      const phone = (document.getElementById('prebookPhone')?.value || '').replace(/\D/g, '').trim();
+      const email = (document.getElementById('prebookEmail')?.value || '').trim();
+      const btn = document.getElementById('checkoutActionBtn');
+
+      if (!name || !email || !/^[6-9]\d{9}$/.test(phone)) {
+        showToast('Please enter a valid Name, 10-digit WhatsApp number & Email.');
+        return;
+      }
+
+      const originalText = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="inline-block w-4 h-4 border-2 border-navy-950 border-t-transparent rounded-full animate-spin"></span> Reserving your seat...';
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        let sent = false;
+        const payload = {
+          type: 'Batch Pre-Booking Lead',
+          course: selectedCheckoutCourse.title,
+          batch_price: `₹${selectedCheckoutCourse.price}`,
+          student_name: name,
+          whatsapp: `+91 ${phone}`,
+          email: email
+        };
+
+        if (DOUBT_FORM_CONFIG.web3FormsAccessKey) {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              access_key: DOUBT_FORM_CONFIG.web3FormsAccessKey,
+              subject: `[CAS Batch Pre-Book] ${selectedCheckoutCourse.title} - ${name}`,
+              from_name: 'Commerce With Aman Singh Batch Store',
+              ...payload
+            })
+          });
+          const data = await res.json();
+          sent = Boolean(res.ok && data.success);
+        } else {
+          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DOUBT_FORM_CONFIG.receiverEmail)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              ...payload,
+              _subject: `[CAS Batch Pre-Book] ${selectedCheckoutCourse.title} - ${name}`,
+              _replyto: email,
+              _template: 'table',
+              _captcha: 'false'
+            })
+          });
+          const data = await res.json();
+          sent = Boolean(res.ok && (data.success === 'true' || data.success === true));
+        }
+
+        clearTimeout(timeoutId);
+        if (!sent) throw new Error('Lead delivery failed');
+
+        const savedLeads = JSON.parse(localStorage.getItem('cwas_prebooked_leads') || '[]');
+        savedLeads.unshift({
+          courseId: selectedCheckoutCourse.id,
+          courseTitle: selectedCheckoutCourse.title,
+          name,
+          phone,
+          email,
+          bookedAt: new Date().toISOString()
+        });
+        localStorage.setItem('cwas_prebooked_leads', JSON.stringify(savedLeads.slice(0, 20)));
+
+        document.getElementById('prebookForm')?.reset();
+        closeCheckoutModal();
+        showToast(`Seat reserved for "${selectedCheckoutCourse.title}"! Aman Sir will notify you on WhatsApp.`);
+      } catch (err) {
+        clearTimeout(timeoutId);
+        showToast('Direct submit busy — opening WhatsApp to confirm your seat...');
+        setTimeout(() => prebookViaWhatsApp(), 700);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      }
     }
 
     // STUDENT LOGIN & PORTAL LOGIC
@@ -1413,6 +1896,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
 
       closeAuthModal();
       updateStudentDashboardUI();
+      prefillFormsFromStudent();
 
       showToast(`Welcome, ${name}! Secure Student Portal unlocked.`);
     }
@@ -1425,8 +1909,8 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       document.getElementById('studentDashboard').classList.add('hidden');
 
       document.getElementById('authArea').innerHTML = `
-        <button onclick="openAuthModal()" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-navy-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition">
-          <i data-lucide="user-circle" class="w-4 h-4"></i> Student Login
+        <button onclick="openAuthModal()" class="whitespace-nowrap inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-navy-950 font-bold text-xs xl:text-sm px-3.5 xl:px-4 py-2 xl:py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition">
+          <i data-lucide="user-circle" class="w-4 h-4 shrink-0"></i> Student Login
         </button>
       `;
 
@@ -1684,7 +2168,18 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       }
     }
 
-    // KEYBOARD ESCAPE SUPPORT FOR ALL MODALS
+    // AUTO-PREFILL DOUBT FORM FROM LOGGED-IN STUDENT PROFILE
+    function prefillFormsFromStudent() {
+      if (!studentUser) return;
+      const dName = document.getElementById('doubtName');
+      const dEmail = document.getElementById('doubtEmail');
+      const dLevel = document.getElementById('doubtLevel');
+      if (dName && !dName.value) dName.value = studentUser.name || '';
+      if (dEmail && !dEmail.value) dEmail.value = studentUser.email || '';
+      if (dLevel && studentUser.level) dLevel.value = studentUser.level;
+    }
+
+    // KEYBOARD ESCAPE + BACKDROP CLICK SUPPORT FOR ALL MODALS
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!document.getElementById('videoModal').classList.contains('hidden')) closeVideoModal();
@@ -1694,6 +2189,61 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       if (adminModal && !adminModal.classList.contains('hidden')) adminModal.classList.add('hidden');
     });
 
+    function setupModalBackdropClose() {
+      const pairs = [
+        ['authModal', closeAuthModal],
+        ['videoModal', closeVideoModal],
+        ['checkoutModal', closeCheckoutModal],
+        ['adminModal', () => document.getElementById('adminModal')?.classList.add('hidden')]
+      ];
+      pairs.forEach(([id, closeFn]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeFn();
+        });
+      });
+    }
+
+    // SCROLL SPY FOR DESKTOP NAVBAR + SCROLL-TO-TOP VISIBILITY
+    function setupScrollUX() {
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      window.addEventListener('scroll', () => {
+        if (scrollTopBtn) {
+          scrollTopBtn.classList.toggle('hidden', window.scrollY < 480);
+        }
+      }, { passive: true });
+
+      const sectionIds = ['home', 'pdf-library', 'courses', 'accounts-games', 'educator', 'doubt-section'];
+      const navLinks = document.querySelectorAll('nav a[data-nav]');
+      if (!('IntersectionObserver' in window) || navLinks.length === 0) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const activeId = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('nav-active', link.getAttribute('data-nav') === activeId);
+          });
+        });
+      }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+
+      sectionIds.forEach(id => {
+        const sec = document.getElementById(id);
+        if (sec) observer.observe(sec);
+      });
+    }
+
+    // MINIMIZE / EXPAND FLOATING ROBOT WIDGET
+    function toggleRobotWidget(minimize) {
+      const fullEl = document.getElementById('casRobotFull');
+      const miniEl = document.getElementById('casRobotMini');
+      if (!fullEl || !miniEl) return;
+      fullEl.classList.toggle('hidden', minimize);
+      miniEl.classList.toggle('hidden', !minimize);
+      sessionStorage.setItem('cas_robot_min', minimize ? '1' : '0');
+    }
+
     // INITIALIZE APP ON LOAD
     document.addEventListener('DOMContentLoaded', () => {
       renderPdfs();
@@ -1701,8 +2251,14 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
 
       if (studentUser) {
         updateStudentDashboardUI();
+        prefillFormsFromStudent();
       }
 
+      setupModalBackdropClose();
+      setupScrollUX();
+      if (sessionStorage.getItem('cas_robot_min') === '1') {
+        toggleRobotWidget(true);
+      }
       lucide.createIcons();
     });
 
@@ -2112,23 +2668,66 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
         ${resultHTML}`;
     }
 
-    /* ===== GAME 3: JOURNAL BUILDER ===== */
-    const CG_JOURNAL_BANK = [
-      { txn: 'Started business with Cash ₹2,00,000', dr: 'Cash A/c', cr: 'Capital A/c', opts: ['Cash A/c', 'Capital A/c', 'Sales A/c', 'Bank A/c'] },
-      { txn: 'Paid Office Rent ₹15,000 in Cash', dr: 'Rent A/c', cr: 'Cash A/c', opts: ['Rent A/c', 'Cash A/c', 'Capital A/c', 'Creditors A/c'] },
-      { txn: 'Purchased Furniture ₹40,000 via Bank', dr: 'Furniture A/c', cr: 'Bank A/c', opts: ['Furniture A/c', 'Bank A/c', 'Purchases A/c', 'Cash A/c'] },
-      { txn: 'Sold goods to Rahul on credit ₹25,000', dr: 'Rahul A/c', cr: 'Sales A/c', opts: ['Rahul A/c', 'Sales A/c', 'Cash A/c', 'Purchases A/c'] },
-      { txn: 'Deposited Cash ₹30,000 into Bank', dr: 'Bank A/c', cr: 'Cash A/c', opts: ['Bank A/c', 'Cash A/c', 'Capital A/c', 'Drawings A/c'] },
-      { txn: 'Paid Salary ₹18,000 via UPI/Bank', dr: 'Salary A/c', cr: 'Bank A/c', opts: ['Salary A/c', 'Bank A/c', 'Cash A/c', 'Expenses Payable A/c'] },
-      { txn: 'Purchased goods for Cash ₹22,000', dr: 'Purchases A/c', cr: 'Cash A/c', opts: ['Purchases A/c', 'Cash A/c', 'Sales A/c', 'Stock A/c'] },
-      { txn: 'Received Commission ₹5,000 in Bank', dr: 'Bank A/c', cr: 'Commission Received A/c', opts: ['Bank A/c', 'Commission Received A/c', 'Cash A/c', 'Sales A/c'] },
-      { txn: 'Owner withdrew Cash ₹10,000 for personal use', dr: 'Drawings A/c', cr: 'Cash A/c', opts: ['Drawings A/c', 'Cash A/c', 'Capital A/c', 'Salary A/c'] },
-      { txn: 'Paid ₹12,000 to Supplier Amit via Bank', dr: 'Amit A/c', cr: 'Bank A/c', opts: ['Amit A/c', 'Bank A/c', 'Purchases A/c', 'Cash A/c'] }
-    ];
+    /* ===== GAME 3: JOURNAL BUILDER (TIERED: BASICS -> ADJUSTMENTS -> GST, TDS & CORPORATE) ===== */
+    const CG_JOURNAL_TIERS = {
+      beginner: [
+        { tag: 'Basics', txn: 'Started business with Cash ₹2,00,000', dr: 'Cash A/c', cr: 'Capital A/c', opts: ['Cash A/c', 'Capital A/c', 'Sales A/c', 'Bank A/c'], logic: 'Cash (Asset) increases → Dr. | Capital increases → Cr.' },
+        { tag: 'Basics', txn: 'Paid Office Rent ₹15,000 in Cash', dr: 'Rent A/c', cr: 'Cash A/c', opts: ['Rent A/c', 'Cash A/c', 'Capital A/c', 'Creditors A/c'], logic: 'Rent (Expense) increases → Dr. | Cash (Asset) decreases → Cr.' },
+        { tag: 'Basics', txn: 'Purchased Furniture ₹40,000 via Bank', dr: 'Furniture A/c', cr: 'Bank A/c', opts: ['Furniture A/c', 'Bank A/c', 'Purchases A/c', 'Cash A/c'], logic: 'Furniture (Fixed Asset) increases → Dr. | Bank (Asset) decreases → Cr.' },
+        { tag: 'Basics', txn: 'Sold goods to Rahul on credit ₹25,000', dr: 'Rahul A/c', cr: 'Sales A/c', opts: ['Rahul A/c', 'Sales A/c', 'Cash A/c', 'Purchases A/c'], logic: 'Rahul (Debtor/Asset) increases → Dr. | Sales (Income) increases → Cr.' },
+        { tag: 'Basics', txn: 'Deposited Cash ₹30,000 into Bank (Contra)', dr: 'Bank A/c', cr: 'Cash A/c', opts: ['Bank A/c', 'Cash A/c', 'Capital A/c', 'Drawings A/c'], logic: 'Bank (Asset) increases → Dr. | Cash (Asset) decreases → Cr.' },
+        { tag: 'Basics', txn: 'Paid Salary ₹18,000 via UPI/Bank', dr: 'Salary A/c', cr: 'Bank A/c', opts: ['Salary A/c', 'Bank A/c', 'Cash A/c', 'Outstanding Salary A/c'], logic: 'Salary (Expense) increases → Dr. | Bank (Asset) decreases → Cr.' },
+        { tag: 'Basics', txn: 'Purchased goods for Cash ₹22,000', dr: 'Purchases A/c', cr: 'Cash A/c', opts: ['Purchases A/c', 'Cash A/c', 'Sales A/c', 'Stock A/c'], logic: 'Purchases (Expense) increases → Dr. | Cash (Asset) decreases → Cr.' },
+        { tag: 'Basics', txn: 'Received Commission ₹5,000 in Bank', dr: 'Bank A/c', cr: 'Commission Received A/c', opts: ['Bank A/c', 'Commission Received A/c', 'Cash A/c', 'Sales A/c'], logic: 'Bank (Asset) increases → Dr. | Commission (Income) increases → Cr.' },
+        { tag: 'Basics', txn: 'Owner withdrew Cash ₹10,000 for personal use', dr: 'Drawings A/c', cr: 'Cash A/c', opts: ['Drawings A/c', 'Cash A/c', 'Capital A/c', 'Salary A/c'], logic: 'Drawings reduces Capital → Dr. | Cash (Asset) decreases → Cr.' },
+        { tag: 'Basics', txn: 'Paid ₹12,000 to Supplier Amit via Bank', dr: 'Amit A/c', cr: 'Bank A/c', opts: ['Amit A/c', 'Bank A/c', 'Purchases A/c', 'Cash A/c'], logic: 'Amit (Creditor/Liability) decreases → Dr. | Bank (Asset) decreases → Cr.' },
+        { tag: 'Returns', txn: 'Customer Rahul returned defective goods worth ₹3,000', dr: 'Sales Return A/c', cr: 'Rahul A/c', opts: ['Sales Return A/c', 'Rahul A/c', 'Purchase Return A/c', 'Sales A/c'], logic: 'Sales Return reduces Income → Dr. | Debtor Rahul decreases → Cr.' },
+        { tag: 'Returns', txn: 'Returned damaged goods worth ₹4,500 to Supplier Amit', dr: 'Amit A/c', cr: 'Purchase Return A/c', opts: ['Amit A/c', 'Purchase Return A/c', 'Sales Return A/c', 'Purchases A/c'], logic: 'Creditor Amit (Liability) decreases → Dr. | Purchase Return reduces Expense → Cr.' }
+      ],
+      intermediate: [
+        { tag: 'Depreciation', txn: 'Charged Depreciation ₹12,000 on Machinery at year-end', dr: 'Depreciation A/c', cr: 'Machinery A/c', opts: ['Depreciation A/c', 'Machinery A/c', 'Cash A/c', 'Profit & Loss A/c'], logic: 'Depreciation (Non-cash Expense) increases → Dr. | Machinery (Asset) reduces → Cr.' },
+        { tag: 'Bad Debts', txn: 'Debtor Rohan became insolvent; ₹6,000 written off as Bad Debts', dr: 'Bad Debts A/c', cr: 'Rohan A/c', opts: ['Bad Debts A/c', 'Rohan A/c', 'Provision for Bad Debts A/c', 'Cash A/c'], logic: 'Bad Debts (Loss/Expense) increases → Dr. | Debtor Rohan (Asset) decreases → Cr.' },
+        { tag: 'Bad Debts', txn: 'Recovered ₹4,000 in Cash from a debt written off last year', dr: 'Cash A/c', cr: 'Bad Debts Recovered A/c', opts: ['Cash A/c', 'Bad Debts Recovered A/c', 'Bad Debts A/c', 'Debtor A/c'], logic: 'Cash (Asset) increases → Dr. | Bad Debts Recovered (Gain/Income) increases → Cr.' },
+        { tag: 'Accruals', txn: 'March Salary ₹25,000 is due but remains unpaid on 31st March', dr: 'Salary A/c', cr: 'Outstanding Salary A/c', opts: ['Salary A/c', 'Outstanding Salary A/c', 'Prepaid Salary A/c', 'Bank A/c'], logic: 'Accrual Concept: Expense incurred → Dr. | Liability created → Cr.' },
+        { tag: 'Prepaid', txn: 'Insurance ₹6,000 paid in advance for next financial year', dr: 'Prepaid Insurance A/c', cr: 'Insurance A/c', opts: ['Prepaid Insurance A/c', 'Insurance A/c', 'Outstanding Insurance A/c', 'Bank A/c'], logic: 'Prepaid Insurance (Current Asset) increases → Dr. | Current-year Expense reduces → Cr.' },
+        { tag: 'Accruals', txn: 'Commission ₹8,000 earned during the year, not yet received', dr: 'Accrued Commission A/c', cr: 'Commission A/c', opts: ['Accrued Commission A/c', 'Commission A/c', 'Unearned Commission A/c', 'Cash A/c'], logic: 'Accrued Income (Asset) increases → Dr. | Commission (Income) recognized → Cr.' },
+        { tag: 'Advance', txn: 'Received ₹15,000 Rent in advance for next quarter in Bank', dr: 'Bank A/c', cr: 'Unearned Rent A/c', opts: ['Bank A/c', 'Unearned Rent A/c', 'Rent Income A/c', 'Prepaid Rent A/c'], logic: 'Bank (Asset) increases → Dr. | Unearned Rent (Liability until earned) increases → Cr.' },
+        { tag: 'Discount', txn: 'Allowed Cash Discount ₹1,000 to Debtor Meera on prompt payment', dr: 'Discount Allowed A/c', cr: 'Meera A/c', opts: ['Discount Allowed A/c', 'Meera A/c', 'Discount Received A/c', 'Sales A/c'], logic: 'Discount Allowed (Expense) increases → Dr. | Debtor Meera reduces → Cr.' },
+        { tag: 'Discount', txn: 'Received Cash Discount ₹1,500 from Creditor Verma on early settlement', dr: 'Verma A/c', cr: 'Discount Received A/c', opts: ['Verma A/c', 'Discount Received A/c', 'Discount Allowed A/c', 'Purchases A/c'], logic: 'Creditor Verma (Liability) decreases → Dr. | Discount Received (Income) increases → Cr.' },
+        { tag: 'Goods Adj.', txn: 'Owner withdrew goods costing ₹5,000 for personal household use', dr: 'Drawings A/c', cr: 'Purchases A/c', opts: ['Drawings A/c', 'Purchases A/c', 'Sales A/c', 'Cash A/c'], logic: 'Drawings reduces Capital → Dr. | Goods reduced at cost, so Purchases credited (not Sales).' },
+        { tag: 'Goods Adj.', txn: 'Distributed goods costing ₹3,500 as Free Samples for promotion', dr: 'Advertisement A/c', cr: 'Purchases A/c', opts: ['Advertisement A/c', 'Purchases A/c', 'Sales A/c', 'Drawings A/c'], logic: 'Advertisement (Expense) increases → Dr. | Purchases reduced at cost → Cr.' },
+        { tag: 'Capital Adj.', txn: 'Allowed Interest on Capital ₹20,000 to the proprietor', dr: 'Interest on Capital A/c', cr: 'Capital A/c', opts: ['Interest on Capital A/c', 'Capital A/c', 'Cash A/c', 'Drawings A/c'], logic: 'Business Entity Concept: Interest on Capital is Expense → Dr. | Capital increases → Cr.' },
+        { tag: 'Banking', txn: 'Cheque of ₹14,000 received from Debtor Karan was dishonoured', dr: 'Karan A/c', cr: 'Bank A/c', opts: ['Karan A/c', 'Bank A/c', 'Cash A/c', 'Bad Debts A/c'], logic: 'Debtor Karan is reinstated (Asset increases) → Dr. | Bank balance reversed → Cr.' },
+        { tag: 'Loss by Fire', txn: 'Uninsured goods costing ₹18,000 were destroyed by fire', dr: 'Loss by Fire A/c', cr: 'Purchases A/c', opts: ['Loss by Fire A/c', 'Purchases A/c', 'Insurance Co. A/c', 'Sales A/c'], logic: 'Loss by Fire (Abnormal Loss) increases → Dr. | Purchases reduced at cost → Cr.' }
+      ],
+      expert: [
+        { tag: 'GST & ITC', txn: 'Intra-state purchase ₹1,00,000 + 9% CGST & 9% SGST (Tax leg for ITC)', dr: 'Input CGST & SGST A/c', cr: 'Supplier / Bank A/c', opts: ['Input CGST & SGST A/c', 'Supplier / Bank A/c', 'Output CGST & SGST A/c', 'GST Expense A/c'], logic: 'Eligible ITC paid on purchases is an Asset (Input GST) → Dr. | Payable/Bank → Cr.' },
+        { tag: 'GST & ITC', txn: 'Inter-state sale ₹2,00,000 + 18% IGST (Recording the GST tax component)', dr: 'Debtor / Bank A/c', cr: 'Output IGST A/c', opts: ['Debtor / Bank A/c', 'Output IGST A/c', 'Input IGST A/c', 'Sales A/c'], logic: 'GST collected on sales is a Liability payable to Govt. → Output IGST credited.' },
+        { tag: 'GST Set-off', txn: 'Utilised Input IGST credit ₹36,000 to set off Output IGST liability', dr: 'Output IGST A/c', cr: 'Input IGST A/c', opts: ['Output IGST A/c', 'Input IGST A/c', 'Bank A/c', 'Electronic Cash Ledger A/c'], logic: 'Output IGST (Liability) decreases → Dr. | Input IGST (Asset) utilised → Cr.' },
+        { tag: 'GST Payment', txn: 'Paid net balance Output CGST ₹12,500 via Electronic Cash Ledger (Bank)', dr: 'Output CGST A/c', cr: 'Bank A/c', opts: ['Output CGST A/c', 'Bank A/c', 'Input CGST A/c', 'GST Expense A/c'], logic: 'Output CGST liability discharged → Dr. | Bank balance decreases → Cr.' },
+        { tag: 'GST RCM', txn: 'Recorded GST ₹4,500 payable on GTA freight under Reverse Charge (RCM)', dr: 'Input GST (RCM) A/c', cr: 'GST Payable (RCM) A/c', opts: ['Input GST (RCM) A/c', 'GST Payable (RCM) A/c', 'Output GST A/c', 'Freight A/c'], logic: 'Under RCM, recipient creates liability (GST Payable RCM → Cr.) and claims ITC (Asset → Dr.) upon payment.' },
+        { tag: 'TDS Compliance', txn: 'Deducted 10% TDS (₹5,000) u/s 194J on CA Professional Fees of ₹50,000', dr: 'CA Consultant A/c', cr: 'TDS Payable A/c', opts: ['CA Consultant A/c', 'TDS Payable A/c', 'TDS Receivable A/c', 'Bank A/c'], logic: 'Party payable reduces by TDS deducted → Dr. | TDS Payable to Govt. (Liability) → Cr.' },
+        { tag: 'TDS Compliance', txn: 'Deposited deducted TDS ₹5,000 to Government via Challan 281 from Bank', dr: 'TDS Payable A/c', cr: 'Bank A/c', opts: ['TDS Payable A/c', 'Bank A/c', 'Income Tax Expense A/c', 'TDS Receivable A/c'], logic: 'TDS Payable (Current Liability) discharged → Dr. | Bank (Asset) decreases → Cr.' },
+        { tag: 'Corporate A/c', txn: 'Received Share Application money ₹5,00,000 in Bank on public issue', dr: 'Bank A/c', cr: 'Share Application A/c', opts: ['Bank A/c', 'Share Application A/c', 'Equity Share Capital A/c', 'Securities Premium A/c'], logic: 'Bank (Asset) increases → Dr. | Share Application (Liability until allotment) → Cr.' },
+        { tag: 'Corporate A/c', txn: 'Allotted shares and transferred ₹5,00,000 Application money to Capital', dr: 'Share Application A/c', cr: 'Equity Share Capital A/c', opts: ['Share Application A/c', 'Equity Share Capital A/c', 'Bank A/c', 'Share Allotment A/c'], logic: 'Temporary Share Application closed → Dr. | Equity Share Capital increases → Cr.' },
+        { tag: 'Corporate A/c', txn: 'Transferred net profit ₹18,000 on reissue of forfeited shares to Reserve', dr: 'Share Forfeiture A/c', cr: 'Capital Reserve A/c', opts: ['Share Forfeiture A/c', 'Capital Reserve A/c', 'General Reserve A/c', 'Profit & Loss A/c'], logic: 'Gain on reissue of forfeited shares is a Capital Profit → transferred to Capital Reserve (Cr.).' },
+        { tag: 'Corporate A/c', txn: 'Issued 1,000 9% Debentures of ₹100 each at par for cash', dr: 'Bank A/c', cr: '9% Debentures A/c', opts: ['Bank A/c', '9% Debentures A/c', 'Equity Share Capital A/c', 'Debenture Interest A/c'], logic: 'Bank (Asset) increases → Dr. | 9% Debentures (Non-Current Liability) increases → Cr.' },
+        { tag: 'Insurance Claim', txn: 'Insurance Company admitted a claim of ₹32,000 against fire loss', dr: 'Insurance Company A/c', cr: 'Loss by Fire A/c', opts: ['Insurance Company A/c', 'Loss by Fire A/c', 'Bank A/c', 'Purchases A/c'], logic: 'Insurance Co. becomes Receivable (Asset) → Dr. | Abnormal Loss reduced → Cr.' },
+        { tag: 'Provisions', txn: 'Created Provision for Doubtful Debts ₹8,000 out of current profits', dr: 'Profit & Loss A/c', cr: 'Provision for Doubtful Debts A/c', opts: ['Profit & Loss A/c', 'Provision for Doubtful Debts A/c', 'Debtors A/c', 'Bad Debts A/c'], logic: 'Prudence Concept: Charge against profit (P&L → Dr.) | Contra-asset Provision created → Cr.' },
+        { tag: 'Closing Entry', txn: 'Transferred Net Profit ₹1,45,000 from P&L Account to Proprietor Capital', dr: 'Profit & Loss A/c', cr: 'Capital A/c', opts: ['Profit & Loss A/c', 'Capital A/c', 'Trading A/c', 'Drawings A/c'], logic: 'P&L credit balance closed → Dr. | Proprietor Capital increases with profit → Cr.' }
+      ]
+    };
+
     let cgJournalSession = null;
 
     function cgInitJournal(lvl) {
-      cgJournalSession = { level: lvl, qs: cgSeededShuffle(CG_JOURNAL_BANK, lvl * 19).slice(0, 5), index: 0, score: 0, feedback: null };
+      const diff = cgGetDifficulty(lvl).toLowerCase();
+      const pool = CG_JOURNAL_TIERS[diff] || CG_JOURNAL_TIERS.beginner;
+      const picked = cgSeededShuffle(pool, lvl * 19).slice(0, 5).map((q, idx) => ({
+        ...q,
+        shuffledOpts: cgSeededShuffle(q.opts, lvl * 37 + idx * 13)
+      }));
+      cgJournalSession = { level: lvl, qs: picked, index: 0, score: 0, feedback: null, chosenDr: null, chosenCr: null };
       cgRenderJournalUI();
     }
 
@@ -2137,14 +2736,18 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       const q = s.qs[s.index];
       const drVal = document.getElementById('cg-j-dr').value;
       const crVal = document.getElementById('cg-j-cr').value;
+      s.chosenDr = drVal;
+      s.chosenCr = crVal;
+
+      const ptsReward = s.level <= 15 ? 15 : (s.level <= 35 ? 20 : 25);
       if (drVal === q.dr && crVal === q.cr) {
         s.score++;
-        cgState.points += 15;
+        cgState.points += ptsReward;
         cgState.streak++;
-        s.feedback = { ok: true, text: `✅ Correct! ${q.dr} Dr. To ${q.cr}` };
+        s.feedback = { ok: true, text: `✅ Correct! (+${ptsReward} pts) ${q.dr} Dr. To ${q.cr}`, logic: q.logic };
       } else {
         cgState.streak = 0;
-        s.feedback = { ok: false, text: `❌ Correct entry: ${q.dr} Dr. To ${q.cr}` };
+        s.feedback = { ok: false, text: `❌ Correct entry: ${q.dr} Dr. To ${q.cr}`, logic: q.logic };
       }
       cgSaveState();
       cgRenderJournalUI();
@@ -2153,6 +2756,8 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
     function cgNextJournalQ() {
       cgJournalSession.index++;
       cgJournalSession.feedback = null;
+      cgJournalSession.chosenDr = null;
+      cgJournalSession.chosenCr = null;
       cgRenderJournalUI();
     }
 
@@ -2160,6 +2765,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       const s = cgJournalSession;
       const diff = cgGetDifficulty(s.level);
       const diffColor = diff === 'Beginner' ? '#059669' : diff === 'Intermediate' ? '#ea580c' : '#7c3aed';
+      const tierHint = s.level <= 15 ? 'Basics & Returns' : (s.level <= 35 ? 'Adjustments, Depreciation & Discounts' : 'GST, ITC, TDS & Corporate Accounts');
       let bodyHTML = '';
 
       if (s.index >= s.qs.length) {
@@ -2173,7 +2779,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
         bodyHTML = `
           <div class="mt-4 p-5 rounded-2xl text-center ${passed ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
             <h3 class="text-lg font-extrabold text-slate-900">${passed ? `🎉 Level ${s.level} cleared!` : `😅 Try Again!`}</h3>
-            <p class="text-sm text-slate-600 mt-1 mb-4">Score: <b>${s.score}/${s.qs.length} (${pct}%)</b></p>
+            <p class="text-sm text-slate-600 mt-1 mb-4">Score: <b>${s.score}/${s.qs.length} (${pct}%)</b> ${passed && s.level < CG_TOTAL_LEVELS ? `· Level ${s.level + 1} unlocked!` : '— Score 80%+ to unlock next level.'}</p>
             <div class="flex flex-wrap justify-center gap-3">
               <button class="cg-primary-btn" onclick="cgInitJournal(${s.level})">Replay</button>
               ${passed && s.level < CG_TOTAL_LEVELS ? `<button class="cg-primary-btn" onclick="cgSelectLevel('journal', ${s.level + 1})">Next Level →</button>` : ''}
@@ -2181,10 +2787,12 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
           </div>`;
       } else {
         const q = s.qs[s.index];
-        const optsHTML = q.opts.map(o => `<option value="${o}">${o}</option>`).join('');
+        const drOptsHTML = q.shuffledOpts.map(o => `<option value="${o}" ${s.chosenDr === o ? 'selected' : ''}>${o}</option>`).join('');
+        const crOptsHTML = q.shuffledOpts.map(o => `<option value="${o}" ${s.chosenCr === o ? 'selected' : ''}>${o}</option>`).join('');
         bodyHTML = `
-          <div class="text-xs sm:text-sm text-slate-500 mb-3">
-            Level ${s.level} of ${CG_TOTAL_LEVELS} · <b style="color:${diffColor}">${diff}</b> · Question ${s.index + 1}/${s.qs.length}
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 mb-3">
+            <div>Level ${s.level} of ${CG_TOTAL_LEVELS} · <b style="color:${diffColor}">${diff}</b> (${tierHint})</div>
+            <span class="bg-slate-100 text-slate-700 font-bold px-2.5 py-0.5 rounded-full text-[11px]">${q.tag} · Q${s.index + 1}/${s.qs.length}</span>
           </div>
           <div class="bg-teal-50/70 border-l-4 border-teal-700 p-4 rounded-xl font-bold text-slate-900 text-sm sm:text-base mb-4">
             ${q.txn}
@@ -2192,17 +2800,18 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <div>
               <label class="block text-xs font-bold text-slate-500 mb-1">Debit Account (Dr.)</label>
-              <select id="cg-j-dr" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white" ${s.feedback ? 'disabled' : ''}>${optsHTML}</select>
+              <select id="cg-j-dr" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white" ${s.feedback ? 'disabled' : ''}>${drOptsHTML}</select>
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-500 mb-1">Credit Account (Cr.)</label>
-              <select id="cg-j-cr" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white" ${s.feedback ? 'disabled' : ''}>${optsHTML}</select>
+              <select id="cg-j-cr" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white" ${s.feedback ? 'disabled' : ''}>${crOptsHTML}</select>
             </div>
           </div>
           ${!s.feedback
             ? `<button class="cg-primary-btn" onclick="cgSubmitJournal()">Check Entry</button>`
             : `<div class="p-4 rounded-xl ${s.feedback.ok ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'}">
-                 <p class="font-bold text-sm text-slate-900 mb-3">${s.feedback.text}</p>
+                 <p class="font-bold text-sm text-slate-900">${s.feedback.text}</p>
+                 <p class="text-xs text-slate-700 mt-1.5 mb-3"><strong>Logic:</strong> ${s.feedback.logic}</p>
                  <button class="cg-primary-btn" onclick="cgNextJournalQ()">Next Transaction →</button>
                </div>`
           }`;
@@ -2210,7 +2819,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
 
       document.getElementById('cg-game-container').innerHTML = `
         <h3 class="text-xl font-extrabold text-slate-900">Journal Builder</h3>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">Pick the right Debit (Dr) and Credit (Cr) ledger for each business transaction.</p>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">Lvl 1–15: Basics · Lvl 16–35: Adjustments &amp; Discounts · Lvl 36–50: GST, ITC, TDS &amp; Corporate Accounts.</p>
         ${cgRenderLevelGrid('journal')}
         ${bodyHTML}`;
     }
