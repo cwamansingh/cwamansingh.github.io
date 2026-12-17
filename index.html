@@ -1224,11 +1224,10 @@
   <script>
     // SECURITY CONFIGURATION. Replace only with your Supabase Project URL and publishable anon key.
     // NEVER place a Supabase service_role key, Razorpay secret, or other private key in this file.
-    window.CAS_CONFIG = Object.freeze({
-      supabaseUrl: 'https://YOUR_PROJECT_ID.supabase.co',
-      supabaseAnonKey: 'YOUR_SUPABASE_PUBLISHABLE_ANON_KEY'
-    });
-
+    window.CAS_CONFIG = {
+    supabaseUrl: 'https://zejqtgciyjaqwtlliump.supabase.co',
+    supabaseAnonKey: 'sb_publishable_FY2boM55ThzuRNc0zv2pqQ_9pLmAJv6'
+};
     const CAS_SUPABASE_CONFIGURED = Boolean(
       window.CAS_CONFIG.supabaseUrl &&
       !window.CAS_CONFIG.supabaseUrl.includes('YOUR_PROJECT_ID') &&
