@@ -286,6 +286,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .cas-robot-wrap.dragging {
+      cursor: grabbing;
+    }
+    .cas-robot-wrap.snapping {
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @media (min-width: 1024px) {
       .cas-robot-wrap {
@@ -1091,9 +1101,9 @@
     <span id="toastMsg">Action completed!</span>
   </div>
 
-  <!-- SCROLL TO TOP BUTTON -->
-  <button id="scrollTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden fixed bottom-20 lg:bottom-6 left-4 z-40 w-10 h-10 rounded-full bg-navy-900/90 hover:bg-orange-500 text-white hover:text-navy-950 border border-slate-700 shadow-lg flex items-center justify-center transition" title="Back to top" aria-label="Back to top">
-    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+<!-- SCROLL TO TOP BUTTON -->
+  <button id="scrollTopBtn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden fixed bottom-16 lg:bottom-6 left-2 lg:left-5 z-40 w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-navy-900/80 backdrop-blur-sm hover:bg-orange-500 text-white hover:text-navy-950 border border-slate-700 shadow-lg flex items-center justify-center transition" title="Back to top" aria-label="Back to top">
+    <i data-lucide="arrow-up" class="w-3.5 h-3.5 lg:w-4 lg:h-4"></i>
   </button>
 
   <!-- FLOATING "AMAN SINGH • ASK ME" ROBOT AI WIDGET -->
@@ -2367,6 +2377,109 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       });
     }
 
+   // KEEP DRAGGED ROBOT INSIDE SAFE SCREEN AREA
+    function clampRobotToViewport(snapSide = false) {
+      const wrap = document.getElementById('casRobotWrap');
+      if (!wrap || !wrap.dataset.dragged) return;
+      const rect = wrap.getBoundingClientRect();
+      const padX = 10;
+      const minY = 76;
+      const bottomSafe = window.innerWidth < 1024 ? 68 : 16;
+      const maxX = Math.max(padX, window.innerWidth - rect.width - padX);
+      const maxY = Math.max(minY, window.innerHeight - rect.height - bottomSafe);
+
+      let nextLeft = Math.min(Math.max(rect.left, padX), maxX);
+      let nextTop = Math.min(Math.max(rect.top, minY), maxY);
+
+      if (snapSide) {
+        nextLeft = (rect.left + rect.width / 2) < (window.innerWidth / 2) ? padX : maxX;
+      }
+
+      wrap.style.left = nextLeft + 'px';
+      wrap.style.top = nextTop + 'px';
+      wrap.style.right = 'auto';
+      wrap.style.bottom = 'auto';
+    }
+
+    // DRAGGABLE ROBOT (TOUCH + MOUSE WITH MAGNETIC EDGE SNAP)
+    function setupDraggableRobot() {
+      const wrap = document.getElementById('casRobotWrap');
+      if (!wrap) return;
+
+      let dragging = false;
+      let moved = false;
+      let suppressClick = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      wrap.addEventListener('dragstart', (e) => e.preventDefault());
+
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e.button && e.button !== 0) return;
+        if (e.target.closest('.cas-robot-min-btn')) return;
+
+        const rect = wrap.getBoundingClientRect();
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = rect.left;
+        origTop = rect.top;
+
+        wrap.classList.remove('snapping');
+        wrap.classList.add('dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!moved && Math.hypot(dx, dy) < 7) return;
+        moved = true;
+        wrap.dataset.dragged = '1';
+
+        const rect = wrap.getBoundingClientRect();
+        const padX = 8;
+        const minY = 76;
+        const bottomSafe = window.innerWidth < 1024 ? 68 : 16;
+        const maxX = Math.max(padX, window.innerWidth - rect.width - padX);
+        const maxY = Math.max(minY, window.innerHeight - rect.height - bottomSafe);
+
+        const nextLeft = Math.min(Math.max(origLeft + dx, padX), maxX);
+        const nextTop = Math.min(Math.max(origTop + dy, minY), maxY);
+
+        wrap.style.right = 'auto';
+        wrap.style.bottom = 'auto';
+        wrap.style.left = nextLeft + 'px';
+        wrap.style.top = nextTop + 'px';
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        wrap.classList.remove('dragging');
+
+        if (moved) {
+          suppressClick = true;
+          wrap.classList.add('snapping');
+          clampRobotToViewport(true);
+          setTimeout(() => { suppressClick = false; }, 250);
+        }
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', () => clampRobotToViewport(true));
+
+      // Drag ke turant baad AS AI link galti se na khule
+      wrap.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    }
+
     // MINIMIZE / EXPAND FLOATING ROBOT WIDGET
     function toggleRobotWidget(minimize) {
       const fullEl = document.getElementById('casRobotFull');
@@ -2375,6 +2488,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       fullEl.classList.toggle('hidden', minimize);
       miniEl.classList.toggle('hidden', !minimize);
       sessionStorage.setItem('cas_robot_min', minimize ? '1' : '0');
+      requestAnimationFrame(() => clampRobotToViewport(true));
     }
 
     // INITIALIZE APP ON LOAD
@@ -2389,6 +2503,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
 
       setupModalBackdropClose();
       setupScrollUX();
+      setupDraggableRobot();
       if (sessionStorage.getItem('cas_robot_min') === '1') {
         toggleRobotWidget(true);
       }
