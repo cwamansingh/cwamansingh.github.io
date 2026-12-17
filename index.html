@@ -12,6 +12,8 @@
 
   <!-- Theme Color -->
   <meta name="theme-color" content="#0F172A" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 
   <!-- Social Share Preview (Open Graph) -->
   <meta property="og:type" content="website" />
@@ -60,6 +62,8 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Supabase client: configure the project URL and publishable anon key below. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
@@ -448,7 +452,7 @@
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Secure Student Portal Active
           </span>
           <h2 class="text-2xl font-bold mt-1">Welcome back, <span id="studentNameDisplay" class="text-amber-400">Student</span>!</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Session Protected • Dynamic Anti-Piracy Watermark Enabled (<span id="studentEmailDisplay"></span>)</p>
+          <p class="text-xs text-slate-400 mt-0.5">Authenticated Session • Dynamic On-Screen Watermark (<span id="studentEmailDisplay"></span>)</p>
         </div>
 
         <div class="flex items-center gap-3">
@@ -880,11 +884,15 @@
       <form onsubmit="handleStudentLogin(event)" class="space-y-4 mt-5">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Student Name</label>
-          <input type="text" id="loginName" required placeholder="Aman Singh" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
+          <input type="text" id="loginName" placeholder="Your full name" autocomplete="name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Email Address (Used for Security Watermark)</label>
-          <input type="email" id="loginEmail" required placeholder="amansingh70231@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
+          <input type="email" id="loginEmail" required autocomplete="email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input type="password" id="loginPassword" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-orange-500 outline-none">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Course Level</label>
@@ -898,9 +906,12 @@
             <option>Working Professional</option>
           </select>
         </div>
-        <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-navy-950 font-extrabold py-3 rounded-xl shadow-lg hover:opacity-95 transition">
-          Access Student Dashboard →
+        <button id="authSubmitBtn" type="submit" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-navy-950 font-extrabold py-3 rounded-xl shadow-lg hover:opacity-95 transition">
+          Sign In Securely →
         </button>
+        <p class="text-center text-xs text-slate-500"><span id="authModeHint">New student?</span> <button type="button" id="authModeToggle" onclick="toggleAuthMode()" class="font-bold text-orange-600 hover:underline">Create an account</button></p>
+        <button type="button" onclick="sendPasswordReset()" class="w-full text-xs text-slate-500 hover:text-orange-600 underline">Forgot password?</button>
+        <p class="text-[10px] leading-relaxed text-slate-400">Your account is authenticated through Supabase. Your password is never stored by this website.</p>
       </form>
     </div>
   </div>
@@ -911,7 +922,7 @@
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 text-white">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
-            <i data-lucide="lock" class="w-3 h-3"></i> Encrypted Stream • Right-Click & Download Disabled
+            <i data-lucide="lock" class="w-3 h-3"></i> Lecture Playback • Access Controls Depend on Video Provider
           </span>
           <h3 id="videoModalTitle" class="font-bold text-base sm:text-lg mt-0.5">Lecture Title</h3>
         </div>
@@ -1211,6 +1222,38 @@
 
   <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
+    // SECURITY CONFIGURATION. Replace only with your Supabase Project URL and publishable anon key.
+    // NEVER place a Supabase service_role key, Razorpay secret, or other private key in this file.
+    window.CAS_CONFIG = Object.freeze({
+      supabaseUrl: 'https://YOUR_PROJECT_ID.supabase.co',
+      supabaseAnonKey: 'YOUR_SUPABASE_PUBLISHABLE_ANON_KEY'
+    });
+
+    const CAS_SUPABASE_CONFIGURED = Boolean(
+      window.CAS_CONFIG.supabaseUrl &&
+      !window.CAS_CONFIG.supabaseUrl.includes('YOUR_PROJECT_ID') &&
+      window.CAS_CONFIG.supabaseAnonKey &&
+      !window.CAS_CONFIG.supabaseAnonKey.includes('YOUR_SUPABASE')
+    );
+    const casSupabase = (CAS_SUPABASE_CONFIGURED && window.supabase?.createClient)
+      ? window.supabase.createClient(window.CAS_CONFIG.supabaseUrl, window.CAS_CONFIG.supabaseAnonKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        }) : null;
+    let casAuthMode = 'signin';
+    let casUserRole = 'anonymous';
+
+    function safeLocalRead(key, fallback) {
+      try { const value = localStorage.getItem(key); return value ? JSON.parse(value) : fallback; }
+      catch (error) { console.warn('Local cache was reset:', key); return fallback; }
+    }
+
+    function casBackendReady() {
+      if (!casSupabase) {
+        showToast('Student accounts are not configured yet. Connect your Supabase project first.');
+        return false;
+      }
+      return true;
+    }
 
     // DEFAULT PDF DATA
     const defaultPdfs = [
@@ -1339,8 +1382,8 @@
     let courses = defaultCourses;
     let currentPdfCategory = 'All';
     let currentCourseTab = 'free';
-    let studentUser = JSON.parse(localStorage.getItem('cwas_student')) || null;
-    let downloadedPdfs = JSON.parse(localStorage.getItem('cwas_downloads')) || [];
+    let studentUser = null;
+    let downloadedPdfs = safeLocalRead('cwas_downloads', []);
     let selectedCheckoutCourse = null;
 
        // SAVE STATE
@@ -1874,49 +1917,125 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
       }
     }
 
-    // STUDENT LOGIN & PORTAL LOGIC
+    // STUDENT AUTHENTICATION — Supabase Auth (no client-side identity spoofing)
     function openAuthModal() {
       document.getElementById('authModal').classList.remove('hidden');
+      if (!casSupabase) showToast('Account system setup pending: Supabase credentials are required.');
     }
 
     function closeAuthModal() {
       document.getElementById('authModal').classList.add('hidden');
     }
 
-    function handleStudentLogin(e) {
-      e.preventDefault();
-
-      const name = document.getElementById('loginName').value.trim();
-      const email = document.getElementById('loginEmail').value.trim();
-      const level = document.getElementById('loginLevel').value;
-
-      studentUser = { name, email, level };
-
-      localStorage.setItem('cwas_student', JSON.stringify(studentUser));
-
-      closeAuthModal();
-      updateStudentDashboardUI();
-      prefillFormsFromStudent();
-
-      showToast(`Welcome, ${name}! Secure Student Portal unlocked.`);
+    function toggleAuthMode() {
+      casAuthMode = casAuthMode === 'signin' ? 'signup' : 'signin';
+      const isSignup = casAuthMode === 'signup';
+      const name = document.getElementById('loginName');
+      const password = document.getElementById('loginPassword');
+      name.required = isSignup;
+      password.autocomplete = isSignup ? 'new-password' : 'current-password';
+      document.getElementById('authSubmitBtn').textContent = isSignup ? 'Create Secure Account →' : 'Sign In Securely →';
+      document.getElementById('authModeHint').textContent = isSignup ? 'Already registered?' : 'New student?';
+      document.getElementById('authModeToggle').textContent = isSignup ? 'Sign in' : 'Create an account';
     }
 
-    function logoutStudent() {
+    async function handleStudentLogin(e) {
+      e.preventDefault();
+      if (!casBackendReady()) return;
+      const name = document.getElementById('loginName').value.trim();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      const level = document.getElementById('loginLevel').value;
+      const submit = document.getElementById('authSubmitBtn');
+      if (password.length < 8) { showToast('Password must contain at least 8 characters.'); return; }
+      submit.disabled = true;
+      const oldText = submit.textContent;
+      submit.textContent = 'Please wait…';
+      try {
+        let result;
+        if (casAuthMode === 'signup') {
+          if (!name) throw new Error('Please enter your full name.');
+          result = await casSupabase.auth.signUp({
+            email, password,
+            options: { data: { full_name: name, course_level: level } }
+          });
+          if (result.error) throw result.error;
+          if (!result.data.session) {
+            showToast('Account created. Please verify your email, then sign in.');
+            casAuthMode = 'signup';
+            toggleAuthMode();
+            return;
+          }
+        } else {
+          result = await casSupabase.auth.signInWithPassword({ email, password });
+          if (result.error) throw result.error;
+        }
+        await casLoadAuthenticatedStudent(result.data.user);
+        closeAuthModal();
+        updateStudentDashboardUI();
+        prefillFormsFromStudent();
+        showToast(`Welcome, ${studentUser.name}! Your account is authenticated.`);
+      } catch (error) {
+        console.error('CAS authentication error:', error);
+        showToast(error.message || 'Unable to authenticate. Please try again.');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = casAuthMode === 'signup' ? 'Create Secure Account →' : 'Sign In Securely →';
+      }
+    }
+
+    async function casLoadAuthenticatedStudent(authUser) {
+      if (!authUser || !casSupabase) throw new Error('No authenticated user session found.');
+      const { data: profile, error } = await casSupabase
+        .from('profiles')
+        .select('id, full_name, course_level, role')
+        .eq('id', authUser.id)
+        .maybeSingle();
+      if (error) throw error;
+      const meta = authUser.user_metadata || {};
+      studentUser = {
+        id: authUser.id,
+        name: profile?.full_name || meta.full_name || authUser.email,
+        email: authUser.email,
+        level: profile?.course_level || meta.course_level || 'Student'
+      };
+      casUserRole = profile?.role || 'student';
+    }
+
+    async function sendPasswordReset() {
+      if (!casBackendReady()) return;
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      if (!email) { showToast('Enter your registered email address first.'); return; }
+      const { error } = await casSupabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) showToast(error.message); else showToast('Password reset link sent. Check your email.');
+    }
+
+    async function logoutStudent() {
+      if (casSupabase) {
+        const { error } = await casSupabase.auth.signOut();
+        if (error) { showToast('Unable to sign out. Please retry.'); return; }
+      }
       studentUser = null;
-
-      localStorage.removeItem('cwas_student');
-
+      casUserRole = 'anonymous';
       document.getElementById('studentDashboard').classList.add('hidden');
-
       document.getElementById('authArea').innerHTML = `
-        <button onclick="openAuthModal()" class="whitespace-nowrap inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-navy-950 font-bold text-xs xl:text-sm px-3.5 xl:px-4 py-2 xl:py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition">
+        <button onclick="openAuthModal()" class="whitespace-nowrap inline-flex items-center gap-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-navy-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">
           <i data-lucide="user-circle" class="w-4 h-4 shrink-0"></i> Student Login
-        </button>
-      `;
-
+        </button>`;
       lucide.createIcons();
+      showToast('You have been securely signed out.');
+    }
 
-      showToast('Logged out from Student Portal.');
+    async function casRestoreSession() {
+      if (!casSupabase) return;
+      const { data, error } = await casSupabase.auth.getSession();
+      if (error || !data.session?.user) return;
+      try {
+        await casLoadAuthenticatedStudent(data.session.user);
+        updateStudentDashboardUI();
+      } catch (err) { console.error('Profile load failed:', err); }
     }
 
     function closeDashboard() {
@@ -1943,9 +2062,9 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
 
       document.getElementById('enrolledCoursesList').innerHTML = freeCourses.map(c => `
         <div class="flex items-center justify-between p-2.5 rounded-xl bg-navy-950 border border-slate-800">
-          <span class="text-xs font-medium text-slate-200 truncate pr-2">${c.title}</span>
+          <span class="text-xs font-medium text-slate-200 truncate pr-2">${escapeHtml(c.title)}</span>
 
-          <button onclick="window.open('${c.videoUrl}', '_blank', 'noopener,noreferrer')" class="text-[11px] font-bold text-amber-400 hover:underline shrink-0">Play ↗</button>
+          <button onclick="window.open('${escapeHtml(c.videoUrl)}', '_blank', 'noopener,noreferrer')" class="text-[11px] font-bold text-amber-400 hover:underline shrink-0">Play ↗</button>
         </div>
       `).join('');
 
@@ -1955,7 +2074,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
         document.getElementById('downloadedNotesList').innerHTML = downloadedPdfs.map(title => `
           <div class="flex items-center gap-2 p-2 rounded-lg bg-navy-950 border border-slate-800">
             <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-            <span class="truncate">${title}</span>
+            <span class="truncate">${escapeHtml(title)}</span>
           </div>
         `).join('');
       } else {
@@ -1973,19 +2092,33 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
     }
 
     // EDUCATOR ADMIN PANEL LOGIC
-    function toggleAdminModal() {
-      const modal = document.getElementById('adminModal');
-
-      modal.classList.toggle('hidden');
-
-      if (!modal.classList.contains('hidden')) {
-        renderAdminCourses();
+    async function casRequireAdmin() {
+      if (!casSupabase || !studentUser?.id) {
+        showToast('Admin access requires a verified account.');
+        return false;
       }
+      const { data, error } = await casSupabase.from('profiles').select('role').eq('id', studentUser.id).maybeSingle();
+      if (error || data?.role !== 'admin') {
+        showToast('Access denied. Admin permission is required.');
+        return false;
+      }
+      casUserRole = 'admin';
+      return true;
+    }
+
+    async function toggleAdminModal() {
+      const modal = document.getElementById('adminModal');
+      if (!modal.classList.contains('hidden')) { modal.classList.add('hidden'); return; }
+      if (!(await casRequireAdmin())) return;
+      modal.classList.remove('hidden');
+      renderAdminCourses();
     }
 
     // ADD NEW PDF
-    function addNewPdf(e) {
+    async function addNewPdf(e) {
       e.preventDefault();
+      if (!(await casRequireAdmin())) return;
+      showToast('Admin authorization verified. Connect the resources table to publish globally.');
 
       const title = document.getElementById('newPdfTitle').value.trim();
       const category = document.getElementById('newPdfCategory').value;
@@ -2044,7 +2177,8 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
     }
 
     // TOGGLE PAID COURSE STATUS
-    function toggleCourseStatus(id) {
+    async function toggleCourseStatus(id) {
+      if (!(await casRequireAdmin())) return;
       courses = courses.map(c => {
         if (c.id === id) {
           c.status = c.status === 'live_paid' ? 'coming_soon' : 'live_paid';
@@ -2833,6 +2967,7 @@ Link your real Google Drive PDF URL via the Educator Admin panel to serve the fu
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      casRestoreSession();
       cgSaveState();
       cgSwitchGame(cgState.activeGame);
     });
